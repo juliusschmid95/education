@@ -1,0 +1,96 @@
+@font-face{font-family:"Fira Sans";src:url(schrift/FiraSans-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(schrift/FiraSans-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(schrift/FiraSans-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+:root{--petrol:#0e5560;--petrol-tief:#0a3b44;--tinte:#1d2b33;--grau:#53646d;--linie:#b9c6ca;--blatt:#fff;--grund:#e9eff0;--mark:#d9e8ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font:400 1.0625rem/1.6 "Fira Sans",system-ui,sans-serif}
+a{color:var(--petrol);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+.breite{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p,ul,ol,dl{margin:0}
+h1{font-size:clamp(2.35rem,6.4vw,4.1rem);line-height:1.06;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.6vw,2.25rem);line-height:1.18;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h3{font-size:1.125rem;line-height:1.35;font-weight:600}
+
+.kopf .breite{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.kopf .name{font-weight:600;color:var(--tinte);text-decoration:none}
+.kopf nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.kopf nav a{color:var(--tinte);text-decoration:none;padding:8px 0}
+.kopf nav a:hover{text-decoration:underline}
+
+.start .breite{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding-top:36px;padding-bottom:72px}
+.start p{font-size:1.2rem;max-width:34em;margin-top:22px;color:var(--grau)}
+.start img{display:block;width:100%;height:auto}
+.start figure{margin:0}
+.start figcaption{margin-top:8px;font-size:.875rem;color:var(--grau)}
+.knopf{display:inline-block;margin-top:30px;padding:13px 22px;background:var(--petrol);color:#fff;font-weight:500;text-decoration:none}
+.knopf:hover{background:var(--petrol-tief)}
+
+.blatt{background:var(--blatt);padding:72px 0}
+.blatt .vor{max-width:40em;margin-top:14px;color:var(--grau)}
+.zeichnung{margin-top:34px;border:2px solid var(--tinte)}
+.zeichnung svg{display:block;width:100%;height:auto}
+.koerper{fill:var(--mark);stroke:var(--tinte);stroke-width:2.6;stroke-linejoin:round}
+.duenn{fill:none;stroke:var(--grau);stroke-width:1.3}
+.mitte{stroke:var(--grau);stroke-width:1.3;stroke-dasharray:22 5 4 5}
+.mass{font:400 19px "Fira Sans",sans-serif;fill:var(--tinte);text-anchor:middle}
+.pos{cursor:pointer}
+.pos circle{fill:var(--blatt);stroke:var(--petrol);stroke-width:2;r:19px}
+.pos text{font:600 20px "Fira Sans",sans-serif;fill:var(--petrol);text-anchor:middle;dominant-baseline:central}
+.pos line{stroke:var(--petrol);stroke-width:1.5}
+.pos .punkt{r:4px;fill:var(--petrol)}
+.pos.an circle:not(.punkt){fill:var(--petrol)}.pos.an text{fill:#fff}
+.reiter{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--tinte)}
+.reiter button{font:500 1rem/1.3 "Fira Sans",sans-serif;text-align:left;color:var(--tinte);background:none;border:0;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:13px 16px;cursor:pointer;display:flex;gap:12px}
+.reiter button:nth-child(3n){border-right:0}
+.reiter button span{color:var(--petrol);font-weight:600}
+.reiter button:hover{background:var(--grund)}
+.reiter button[aria-selected=true]{background:var(--petrol);color:#fff}
+.reiter button[aria-selected=true] span{color:#fff}
+.reiter button:focus-visible{outline-offset:-5px}
+.reiter button[aria-selected=true]:focus-visible{outline-color:#fff}
+.feld{padding:26px 24px 30px}
+.feld+.feld{border-top:1px solid var(--linie)}
+.feld h3{font-size:1.35rem;max-width:30em}
+.feld p{margin-top:10px;max-width:42em}
+.feld .rechnung{font-weight:500;color:var(--petrol);font-feature-settings:"tnum";font-size:1.12rem}
+
+.teil{padding:72px 0}
+.zwei{display:grid;grid-template-columns:1fr 1.7fr;gap:24px 56px}
+.schritte{list-style:none;padding:0;counter-reset:s}
+.schritte li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;padding:18px 0;border-top:1px solid var(--linie)}
+.schritte li:last-child{border-bottom:1px solid var(--linie)}
+.schritte li::before{content:counter(s);font-weight:600;color:var(--petrol)}
+.schritte p{color:var(--grau)}
+.punkte{padding-left:1.15em}
+.punkte li{padding:5px 0}.punkte li::marker{color:var(--petrol)}
+.person{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:30px}
+.person h3{margin-bottom:8px}
+
+.schriftfeld{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--tinte);background:var(--blatt);margin-top:32px}
+.schriftfeld div{padding:12px 16px 15px;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.schriftfeld dt{font-size:.875rem;color:var(--grau)}
+.schriftfeld dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
+.schriftfeld .b2{grid-column:span 2}.schriftfeld .b4{grid-column:span 4;border-right:0}
+.schriftfeld .r{border-right:0}.schriftfeld .u{border-bottom:0}
+.schriftfeld .b4 dd{font-size:1.35rem;font-weight:600}
+footer{padding:26px 0 40px}
+footer .breite{display:flex;gap:6px 24px;flex-wrap:wrap;color:var(--grau)}
+.recht{max-width:44em;padding-bottom:60px}
+.recht h1{font-size:clamp(2rem,5vw,2.8rem);margin:36px 0 10px;hyphens:auto;overflow-wrap:break-word}.recht h2{font-size:1.3rem;margin:32px 0 8px}.recht p+p,.recht ul{margin-top:10px}
+.offen{background:#ffe9a8;padding:0 .25em}
+
+@media(max-width:760px){
+ .start .breite{grid-template-columns:1fr;gap:34px;padding-top:14px;padding-bottom:52px}
+ .blatt,.teil{padding:52px 0}
+ .zwei,.person{grid-template-columns:1fr}
+ .mass{font-size:31px}.pos circle{r:32px}.pos text{font-size:34px}.pos .punkt{r:6px}.koerper{stroke-width:4}.duenn,.mitte{stroke-width:2}
+ .reiter{grid-template-columns:1fr 1fr}
+ .reiter button,.reiter button:nth-child(3n){border-right:1px solid var(--linie);padding:12px;gap:9px;font-size:.95rem;hyphens:auto}
+ .reiter button:nth-child(2n){border-right:0}
+ .feld{padding:22px 16px 26px}
+ .schriftfeld{grid-template-columns:1fr 1fr}.schriftfeld .b2,.schriftfeld .b4{grid-column:span 2;border-right:0}.schriftfeld .u:not(.r){border-bottom:1px solid var(--linie)}
+ .kopf nav{gap:0 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
