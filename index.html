@@ -22,7 +22,7 @@
 <body>
 <header class="kopf"><div class="breite"><a class="name" href="index.html">Julius Schmid</a><nav aria-label="Hauptmenü"><a href="#faecher">Fächer</a><a href="#unterricht">Unterricht</a><a href="#person">Person</a><a href="#kontakt">Kontakt</a><a href="unterlagen.html">Unterlagen</a></nav></div></header>
 <main>
-<section class="start"><div class="breite"><div><h1>Maschinenbau unterrichten, praxisnah und anwendbar</h1><p>Ich bin Julius Schmid, Maschinenbauingenieur und Betriebsleiter. Freiberuflich unterrichte ich technische Fächer für angehende Meister, Technische Fachwirte und weitere Abschlüsse auf Bachelor-Professional-Niveau.</p><a class="knopf" href="#kontakt">Kontakt aufnehmen</a></div><figure><img src="bilder/portraet.jpg" width="895" height="1118" alt="Porträt von Julius Schmid in dunkelblauem Sakko und weißem Hemd"></figure></div></section>
+<section class="start"><div class="breite"><div><h1>Maschinenbau unterrichten, praxisnah und anwendbar</h1><p>Ich bin Julius Schmid, Maschinenbauingenieur und Betriebsleiter. Freiberuflich unterrichte ich technische Fächer für angehende Meister, Technische Fachwirte und weitere Abschlüsse auf Bachelor-Professional-Niveau.</p><a class="knopf" data-anfrage href="mailto:j.schmid_education@icloud.com?subject=Unterrichtsanfrage&amp;body=Guten%20Tag%20Julius%20Schmid%2C%0D%0A%0D%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Zusammenarbeit.%20Hier%20die%20Eckdaten%3A%0D%0A%0D%0AFach%3A%20%0D%0AUmfang%20%28z.%20B.%20Unterrichtsstunden%29%3A%20%0D%0AZeitraum%3A%20%0D%0AAnsprechpartner%3A%20%0D%0A%0D%0ANachricht%3A%0D%0A%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Kontakt aufnehmen</a></div><figure><img src="bilder/portraet.jpg" width="895" height="1118" alt="Porträt von Julius Schmid in dunkelblauem Sakko und weißem Hemd"></figure></div></section>
 <section class="blatt" id="faecher"><div class="breite"><h2>Eine Welle, sechs Fächer</h2><p class="vor">An einem einzigen Bauteil lässt sich fast alles zeigen, was ich unterrichte. Wähle eine Position in der Zeichnung.</p>
 <div class="zeichnung"><svg viewBox="0 0 900 430" role="img" aria-label="Technische Zeichnung einer abgesetzten Getriebewelle mit sechs Positionsnummern">
 <polygon class="koerper" points="40,177.5 220,177.5 220,165 300,165 300,145 730,145 730,165 805,165 805,171.25 865,171.25 865,258.75 805,258.75 805,265 730,265 730,285 300,285 300,265 220,265 220,252.5 40,252.5"/>
@@ -54,7 +54,7 @@
 <li><span class="jahr">2017</span><div><h4>Werkzeugmechaniker (IHK)</h4><p>Abschluss der Berufsausbildung, Einsatzgebiet Stanztechnik</p></div></li>
 </ol></div>
 </div></section>
-<section class="teil" id="kontakt"><div class="breite"><h2>Kontakt</h2><p style="max-width:40em;margin-top:12px">Für eine Anfrage genügen Fach, Zielgruppe, Zeitraum und Ort.</p>
+<section class="teil" id="kontakt"><div class="breite"><h2>Kontakt</h2><p style="max-width:40em;margin-top:12px">Für eine Anfrage genügen Fach, Umfang, Zeitraum und Ansprechpartner. Der Knopf öffnet dein Mailprogramm mit einer Vorlage, in der auch Platz für deine Nachricht ist. Öffnet sich nichts, schreib mir direkt an die Adresse unten.</p><a class="knopf" data-anfrage href="mailto:j.schmid_education@icloud.com?subject=Unterrichtsanfrage&amp;body=Guten%20Tag%20Julius%20Schmid%2C%0D%0A%0D%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Zusammenarbeit.%20Hier%20die%20Eckdaten%3A%0D%0A%0D%0AFach%3A%20%0D%0AUmfang%20%28z.%20B.%20Unterrichtsstunden%29%3A%20%0D%0AZeitraum%3A%20%0D%0AAnsprechpartner%3A%20%0D%0A%0D%0ANachricht%3A%0D%0A%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen%0D%0A">Kontakt aufnehmen</a>
 <dl class="schriftfeld"><div class="b4"><dt>Name</dt><dd>Julius Schmid</dd></div><div class="b2"><dt>Tätigkeit</dt><dd>Dozent für Maschinenbau</dd></div><div class="b2 r"><dt>E-Mail</dt><dd><a href="mailto:j.schmid_education@icloud.com">j.schmid_education@icloud.com</a></dd></div><div class="b2 u"><dt>Unterrichtsformen</dt><dd>Präsenz- und Onlinetermine in Tagesblöcken, an Abenden und an Wochenenden sowie Werkstattunterricht</dd></div><div class="b2 r u"><dt>Sprachen</dt><dd>Deutsch, Englisch</dd></div></dl></div></section>
 </main>
 <footer><div class="breite"><span>Julius Schmid</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
@@ -63,6 +63,8 @@
 function z(n){r.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});f.forEach(function(e,i){e.hidden=i!==n});p.forEach(function(g){g.classList.toggle('an',+g.dataset.i===n)})}
 r.forEach(function(b,i){b.addEventListener('click',function(){z(i)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var n=(i+d+r.length)%r.length;z(n);r[n].focus()}})});
 p.forEach(function(g){g.addEventListener('click',function(){z(+g.dataset.i)})});z(0)})();
+/* Ohne eingerichtetes Mailprogramm passiert beim Klick nichts, deshalb zusätzlich die Adresse zeigen */
+[].forEach.call(document.querySelectorAll('[data-anfrage]'),function(a){a.addEventListener('click',function(){document.getElementById('kontakt').scrollIntoView()})});
 </script>
 </body>
 </html>
