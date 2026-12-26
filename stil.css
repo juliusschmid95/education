@@ -63,6 +63,9 @@ h3{font-size:1.125rem;line-height:1.35;font-weight:600}
 .schritte li:last-child{border-bottom:1px solid var(--linie)}
 .schritte li::before{content:counter(s);font-weight:600;color:var(--petrol)}
 .schritte p{color:var(--grau)}
+.beispiel{display:flex;justify-content:space-between;align-items:center;gap:20px 48px;margin-top:48px;padding:26px 28px;background:var(--blatt);border:2px solid var(--tinte)}
+.beispiel p{margin-top:6px;max-width:40em;color:var(--grau)}
+.beispiel .knopf{flex:none;margin:0}
 .punkte{padding-left:1.15em}
 .punkte li{padding:5px 0}.punkte li::marker{color:var(--petrol)}
 .person{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:30px}
@@ -95,6 +98,7 @@ footer .breite{display:flex;gap:6px 24px;flex-wrap:wrap;color:var(--grau)}
  .start .breite{grid-template-columns:1fr;gap:34px;padding-top:14px;padding-bottom:52px}
  .blatt,.teil{padding:52px 0}
  .zwei,.person{grid-template-columns:1fr}
+ .beispiel{flex-direction:column;align-items:flex-start;padding:20px 18px 24px;margin-top:36px}
  .mass{font-size:31px}.pos circle{r:32px}.pos text{font-size:34px}.pos .punkt{r:6px}.koerper{stroke-width:4}.duenn,.mitte{stroke-width:2}
  .reiter{grid-template-columns:1fr 1fr}
  .reiter button,.reiter button:nth-child(3n){border-right:1px solid var(--linie);padding:12px;gap:9px;font-size:.95rem;hyphens:auto}

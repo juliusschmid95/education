@@ -1,0 +1,63 @@
+.einstieg{padding:36px 0 64px}
+.einstieg h1{max-width:15em}
+.einstieg p{font-size:1.2rem;max-width:36em;margin-top:22px;color:var(--grau)}
+.einstieg .hinweis{background:var(--blatt);border:2px solid var(--tinte);color:var(--tinte);padding:14px 18px;font-size:1.0625rem}
+.hinweis b{font-weight:600}
+.eckdaten{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:32px}
+.eckdaten dt,.methoden span{font-size:.95rem;color:var(--grau)}
+.eckdaten dd{margin:2px 0 0;font-weight:500}
+.vor{max-width:40em;margin-top:14px;color:var(--grau)}
+.nurvorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+figure.zeichnung{margin-left:0;margin-right:0;margin-bottom:0}
+.zeichnung figcaption{display:flex;flex-wrap:wrap;gap:6px 32px;padding:14px 20px;border-top:2px solid var(--tinte)}
+.zeichnung figcaption b{color:var(--petrol);font-weight:600}
+.zeichnung figcaption b{margin-right:6px}
+.pos.fest{cursor:default}
+.frage{margin-top:32px;background:var(--petrol);color:#fff;padding:26px 28px 30px}
+.frage p{margin-top:8px;font-size:1.35rem;line-height:1.45;max-width:36em}
+
+.synopse{width:100%;border-collapse:collapse;text-align:left}
+.synopse{table-layout:fixed;margin-top:34px;background:var(--blatt);border:2px solid var(--tinte);font-size:1rem;line-height:1.5;hyphens:auto}
+.synopse th,.synopse td{padding:18px 16px 22px;vertical-align:top;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);font-weight:400}
+.synopse thead th{background:var(--tinte);color:#fff;font-weight:500;padding:11px 16px;border-color:var(--grau)}
+.synopse thead th:first-child{width:27%}
+.synopse tbody th{position:relative;padding-left:66px;hyphens:manual}
+.synopse tbody th b{display:block;font-weight:600;font-size:1.125rem;line-height:1.35}
+.synopse .zeit{display:block;color:var(--petrol);font-weight:500}
+.synopse .inhalt{display:block;margin-top:8px}
+.synopse .nr{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--petrol);color:#fff;font-weight:600;display:grid;place-items:center;z-index:1}
+.synopse tbody tr:not(:last-child) th::before{content:"";position:absolute;left:32px;top:50px;bottom:-9px;width:2px;background:var(--petrol)}
+.synopse tbody tr:not(:last-child) th::after{content:"";position:absolute;left:27px;bottom:-17px;border:6px solid transparent;border-top:9px solid var(--petrol);border-bottom:0;z-index:1}
+.synopse .methode{font-weight:500}.synopse .methode span{display:block;font-weight:400;color:var(--grau)}
+.synopse .erg{background:var(--mark)}
+
+.loesung{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px;margin-top:26px}
+.loesung p{margin-top:6px}
+
+.neben{margin-top:14px;color:var(--grau)}
+.methoden>div{padding:18px 0;border-top:1px solid var(--linie)}
+.methoden>div:last-child{border-bottom:1px solid var(--linie)}
+.methoden dt{font-size:1.125rem;font-weight:600}
+.methoden dd{margin:2px 0 0}
+.methoden span{display:block;margin-top:4px;color:var(--petrol);font-weight:500}
+
+@media(max-width:900px){
+ .synopse,.synopse tbody,.synopse tr,.synopse th,.synopse td{display:block}
+ .synopse thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .synopse{border:0;background:none}
+ .synopse tbody tr{position:relative;background:var(--blatt);border:2px solid var(--tinte);margin-bottom:34px}
+ .synopse tbody tr:last-child{margin-bottom:0}
+ .synopse tbody th{position:static;border-right:0}
+ .synopse tbody td{border-right:0;padding:12px 16px 14px}
+ .synopse tbody td:last-child{border-bottom:0}
+ .synopse td::before{content:attr(data-s);display:block;font-size:.95rem;font-weight:400;color:var(--grau)}
+ .synopse .erg::before{color:var(--tinte)}
+ .synopse tbody tr:not(:last-child) th::before{top:auto;bottom:-30px;height:28px}
+ .synopse tbody tr:not(:last-child) th::after{bottom:-36px}
+}
+@media(max-width:760px){
+ .einstieg{padding:14px 0 48px}
+ .frage{padding:20px 18px 24px}.frage p{font-size:1.2rem}
+ .loesung{grid-template-columns:1fr}
+}
+@media print{.kopf nav,.schluss{display:none}.synopse tr{break-inside:avoid}}
