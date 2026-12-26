@@ -1,6 +1,8 @@
 .einstieg{padding:36px 0 64px}
 .einstieg h1{max-width:15em}
 .einstieg p{font-size:1.2rem;max-width:36em;margin-top:22px;color:var(--grau)}
+.einstieg .hinweis{background:var(--blatt);border:2px solid var(--tinte);color:var(--tinte);padding:14px 18px;font-size:1.0625rem}
+.hinweis b{font-weight:600}
 .eckdaten{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:32px}
 .eckdaten dt,.methoden span{font-size:.95rem;color:var(--grau)}
 .eckdaten dd{margin:2px 0 0;font-weight:500}
@@ -8,13 +10,13 @@
 .nurvorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 figure.zeichnung{margin-left:0;margin-right:0;margin-bottom:0}
 .zeichnung figcaption{display:flex;flex-wrap:wrap;gap:6px 32px;padding:14px 20px;border-top:2px solid var(--tinte)}
-.zeichnung figcaption b,.folge li::before{color:var(--petrol);font-weight:600}
+.zeichnung figcaption b{color:var(--petrol);font-weight:600}
 .zeichnung figcaption b{margin-right:6px}
 .pos.fest{cursor:default}
 .frage{margin-top:32px;background:var(--petrol);color:#fff;padding:26px 28px 30px}
 .frage p{margin-top:8px;font-size:1.35rem;line-height:1.45;max-width:36em}
 
-.synopse,.wahl{width:100%;border-collapse:collapse;text-align:left}
+.synopse{width:100%;border-collapse:collapse;text-align:left}
 .synopse{table-layout:fixed;margin-top:34px;background:var(--blatt);border:2px solid var(--tinte);font-size:1rem;line-height:1.5;hyphens:auto}
 .synopse th,.synopse td{padding:18px 16px 22px;vertical-align:top;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);font-weight:400}
 .synopse thead th{background:var(--tinte);color:#fff;font-weight:500;padding:11px 16px;border-color:var(--grau)}
@@ -29,27 +31,8 @@ figure.zeichnung{margin-left:0;margin-right:0;margin-bottom:0}
 .synopse .methode{font-weight:500}.synopse .methode span{display:block;font-weight:400;color:var(--grau)}
 .synopse .erg{background:var(--mark)}
 
-.stueck{margin-top:44px}
-.stueck>p{margin-top:10px;max-width:42em}
-.wahl{margin-top:14px;border-top:2px solid var(--tinte)}
-.wahl th,.wahl td{padding:14px 20px 14px 0;vertical-align:top;border-bottom:1px solid var(--linie)}
-.wahl td[data-s="Randhärte"]{white-space:nowrap}
-.wahl thead th{font-weight:500;color:var(--grau);padding:9px 20px 9px 0}
-.wahl tbody th{font-weight:600}.wahl tbody th span{display:block;font-weight:400;color:var(--grau)}
-.wahl th:first-child,.wahl td:first-child{padding-left:14px}
-.wahl .gewaehlt>*{background:var(--mark)}
-.doppel{display:grid;grid-template-columns:1fr 1.25fr;gap:24px 56px;align-items:center}
-.doppel svg{display:block;width:100%;height:auto}
-.achse text{text-anchor:end}
-.folge{list-style:none;padding:0;margin-top:10px;counter-reset:f}
-.folge li{counter-increment:f;position:relative;padding:8px 0 8px 2rem}
-.folge li::before{content:counter(f);position:absolute;left:0}
-.folge b{font-weight:600}
-.pruef{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinte);margin:20px 0}
-.pruef>div{padding:20px 24px 24px}.pruef>div+div{border-left:1px solid var(--linie)}
-.pruef h4{margin:0;font-size:1.0625rem;font-weight:600}
-.pruef p{margin-top:8px}
-.pruef .rechnung{font-weight:500;color:var(--petrol)}
+.loesung{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px;margin-top:26px}
+.loesung p{margin-top:6px}
 
 .neben{margin-top:14px;color:var(--grau)}
 .methoden>div{padding:18px 0;border-top:1px solid var(--linie)}
@@ -60,14 +43,14 @@ figure.zeichnung{margin-left:0;margin-right:0;margin-bottom:0}
 
 @media(max-width:900px){
  .synopse,.synopse tbody,.synopse tr,.synopse th,.synopse td{display:block}
- .synopse thead,.wahl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .synopse thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .synopse{border:0;background:none}
  .synopse tbody tr{position:relative;background:var(--blatt);border:2px solid var(--tinte);margin-bottom:34px}
  .synopse tbody tr:last-child{margin-bottom:0}
  .synopse tbody th{position:static;border-right:0}
  .synopse tbody td{border-right:0;padding:12px 16px 14px}
  .synopse tbody td:last-child{border-bottom:0}
- .synopse td::before,.wahl td::before{content:attr(data-s);display:block;font-size:.95rem;font-weight:400;color:var(--grau)}
+ .synopse td::before{content:attr(data-s);display:block;font-size:.95rem;font-weight:400;color:var(--grau)}
  .synopse .erg::before{color:var(--tinte)}
  .synopse tbody tr:not(:last-child) th::before{top:auto;bottom:-30px;height:28px}
  .synopse tbody tr:not(:last-child) th::after{bottom:-36px}
@@ -75,12 +58,6 @@ figure.zeichnung{margin-left:0;margin-right:0;margin-bottom:0}
 @media(max-width:760px){
  .einstieg{padding:14px 0 48px}
  .frage{padding:20px 18px 24px}.frage p{font-size:1.2rem}
- .doppel,.pruef{grid-template-columns:1fr}
- .pruef>div{padding:16px}.pruef>div+div{border-left:0;border-top:1px solid var(--linie)}
- .wahl,.wahl tbody,.wahl tr,.wahl tbody th,.wahl tbody td{display:block}
- .wahl tr{border-bottom:1px solid var(--linie);padding:12px 0}
- .wahl .gewaehlt{background:var(--mark)}
- .wahl tbody th,.wahl tbody td{border:0;padding:4px 14px}
- .doppel .mass{font-size:24px}.doppel .pos circle{r:24px}.doppel .pos text{font-size:25px}
+ .loesung{grid-template-columns:1fr}
 }
 @media print{.kopf nav,.schluss{display:none}.synopse tr{break-inside:avoid}}
