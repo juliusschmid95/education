@@ -80,6 +80,8 @@ h3{font-size:1.125rem;line-height:1.35;font-weight:600}
 .zeitstrahl .jahr{font-weight:600;color:var(--petrol);text-align:right}
 .zeitstrahl h4{margin:0;font-size:1.0625rem;line-height:1.6;font-weight:600}
 .zeitstrahl p{color:var(--grau);max-width:40em}
+.nachweise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:20px}
+.nachweise h4{margin:0 0 6px;font-size:1.0625rem;line-height:1.6;font-weight:600;color:var(--petrol)}
 
 .schriftfeld{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--tinte);background:var(--blatt);margin-top:32px}
 .schriftfeld div{padding:12px 16px 15px;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie)}
@@ -97,7 +99,7 @@ footer .breite{display:flex;gap:6px 24px;flex-wrap:wrap;color:var(--grau)}
 @media(max-width:760px){
  .start .breite{grid-template-columns:1fr;gap:34px;padding-top:14px;padding-bottom:52px}
  .blatt,.teil{padding:52px 0}
- .zwei,.person{grid-template-columns:1fr}
+ .zwei,.person,.nachweise{grid-template-columns:1fr}
  .beispiel{flex-direction:column;align-items:flex-start;padding:20px 18px 24px;margin-top:36px}
  .mass{font-size:31px}.pos circle{r:32px}.pos text{font-size:34px}.pos .punkt{r:6px}.koerper{stroke-width:4}.duenn,.mitte{stroke-width:2}
  .reiter{grid-template-columns:1fr 1fr}
