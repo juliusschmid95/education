@@ -1,0 +1,53 @@
+.bereich h1{font-size:clamp(2.1rem,5vw,3.2rem)}
+.bereich .einl{padding-top:30px;padding-bottom:44px}
+.bereich .einl>p{margin-top:16px;max-width:38em;color:var(--grau);font-size:1.12rem}
+.anmeld{margin-top:26px}
+.anmeld form{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.anmeld label{flex-basis:100%;font-weight:500}
+.anmeld input{font:400 1.0625rem/1.3 "Fira Sans",sans-serif;padding:12px 14px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);width:min(100%,19rem);border-radius:0}
+button.knopf{margin:0;border:0;font:500 1.0625rem/1.3 "Fira Sans",sans-serif;cursor:pointer}
+button.knopf:disabled{opacity:.6;cursor:default}
+.anmeld [hidden],[hidden]{display:none!important}
+#drin{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;font-weight:500}
+#raus{font:inherit;color:var(--petrol);background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#meldung{min-height:1.6em;margin-top:8px}.fehler{color:#9c2314;font-weight:500}
+.blatt.plan{padding:44px 0 72px}
+.fisch{display:block;width:100%;height:auto}
+.fisch .rueck{stroke:var(--tinte);stroke-width:6;fill:none}
+.fisch .graet{stroke:var(--tinte);stroke-width:3;fill:none}
+.fisch .kat rect{fill:var(--tinte)}
+.fisch .kat text{fill:#fff;font:600 19px "Fira Sans",sans-serif;text-anchor:middle;dominant-baseline:central}
+.th{cursor:pointer;outline-offset:2px}
+.th .fl{fill:transparent}
+.th line{stroke:var(--grau);stroke-width:1.6}
+.th text{font:400 18px "Fira Sans",sans-serif;fill:var(--tinte)}
+.th circle{fill:#fff;stroke:var(--grau);stroke-width:1.6;r:5px}
+.th .zahl{font-weight:600;font-size:15px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.th.voll circle{r:11px;fill:var(--petrol);stroke:var(--petrol)}
+.th:hover text:not(.zahl){fill:var(--petrol);text-decoration:underline}
+.th.an .fl{fill:var(--mark)}.th.an text:not(.zahl){font-weight:600;fill:var(--petrol)}.th.an line{stroke:var(--petrol);stroke-width:3}
+.haupt{cursor:pointer}.haupt path{fill:var(--petrol)}.haupt:hover path,.haupt.an path{fill:var(--petrol-tief)}
+.haupt text{fill:#fff;font:600 21px "Fira Sans",sans-serif}.haupt .zahl{font-size:17px;font-weight:400}
+.fischklein{display:none}
+#themenfeld{border:2px solid var(--tinte);padding:22px 24px 24px;margin-top:26px;background:#fff}
+#themenfeld h2{font-size:1.35rem}#themenfeld>p{margin-top:8px;color:var(--grau)}
+.dateien{list-style:none;padding:0;margin-top:10px}
+.dateien li{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:13px 0;border-top:1px solid var(--linie)}
+.dateien li div{min-width:0}.dateien strong{display:block;font-weight:500;overflow-wrap:anywhere}.dateien span{color:var(--grau);font-size:.95rem}
+.dateien button.knopf{flex:none;padding:11px 16px;font-size:1rem}
+@media(max-width:900px){
+ .fisch{display:none}.fischklein{display:block;position:relative;padding:0 0 0 22px}
+ .fischklein::before{content:"";position:absolute;left:0;top:14px;bottom:20px;width:5px;background:var(--tinte)}
+ .fischklein>section{position:relative;padding-bottom:26px}
+ .fischklein>section::before{content:"";position:absolute;left:-20px;top:19px;width:34px;height:3px;background:var(--tinte)}
+ .fischklein>section>h2{position:relative;display:inline-block;background:var(--tinte);color:#fff;font-size:1.08rem;padding:7px 13px}
+ .fischklein>section>ul{list-style:none;margin:0 0 0 22px;padding:6px 0 0;border-left:3px solid var(--tinte)}
+ .fischklein>section>ul>li>button{font:400 1.05rem/1.3 "Fira Sans",sans-serif;color:var(--tinte);background:none;border:0;text-align:left;width:100%;min-height:46px;padding:8px 8px 8px 34px;position:relative;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .fischklein>section>ul>li>button::before{content:"";position:absolute;left:0;top:50%;width:23px;height:2px;background:var(--grau)}
+ .fischklein .zahl:not(:empty){background:var(--petrol);color:#fff;font-weight:600;font-size:.9rem;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center}
+ .fischklein>section>ul>li>button.an{font-weight:600;color:var(--petrol);background:var(--mark)}
+ .fischklein .ziel{position:relative;margin-left:-22px}
+ .fischklein .ziel>button{font:600 1.15rem/1.3 "Fira Sans",sans-serif;color:#fff;background:var(--petrol);border:0;width:100%;text-align:left;padding:18px;display:flex;justify-content:space-between;cursor:pointer}
+ #themenfeld{margin:8px 0 14px;padding:16px}.fischklein li>#themenfeld{margin-left:12px}
+ .dateien li{flex-direction:column;align-items:flex-start}
+}
