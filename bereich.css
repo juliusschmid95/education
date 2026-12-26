@@ -34,7 +34,7 @@ button.knopf:disabled{opacity:.6;cursor:default}
 .dateien{list-style:none;padding:0;margin-top:10px}
 .dateien li{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:13px 0;border-top:1px solid var(--linie)}
 .dateien li div{min-width:0}.dateien strong{display:block;font-weight:500;overflow-wrap:anywhere}.dateien span{color:var(--grau);font-size:.95rem}
-.dateien button.knopf{flex:none;padding:11px 16px;font-size:1rem}
+.dateien .knopf{flex:none;margin:0;padding:11px 16px;font-size:1rem}
 @media(max-width:900px){
  .fisch{display:none}.fischklein{display:block;position:relative;padding:0 0 0 22px}
  .fischklein::before{content:"";position:absolute;left:0;top:14px;bottom:20px;width:5px;background:var(--tinte)}
