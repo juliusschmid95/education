@@ -17,45 +17,41 @@
 <footer><div class="breite"><span>Julius Schmid</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
 <script>
 var K={
- b64:function(u){var s='',i;for(i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},
  u8:function(b){var s=atob(b),u=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u},
- zufall:function(n){return crypto.getRandomValues(new Uint8Array(n))},
  schluessel:async function(code,salz,runden){var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.trim().normalize('NFC')),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:salz,iterations:runden},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])},
- zu:async function(k,daten){var iv=K.zufall(12),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,daten)),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return r},
- auf:async function(k,b){b=new Uint8Array(b);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12)))},
- groesse:function(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB'}
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:salz,iterations:runden},m,{name:'AES-GCM',length:256},false,['decrypt'])},
+ auf:async function(k,b){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12)))}
 };
 (function(){
-var $=function(i){return document.getElementById(i)},key=null,liste=[],wahl=null,feld=$('themenfeld'),platz=$('platz'),form=$('zugang'),meld=$('meldung');
+var $=function(i){return document.getElementById(i)},an=false,liste=[],wahl=null,feld=$('themenfeld'),platz=$('platz'),form=$('zugang'),meld=$('meldung');
 var knoten=[].slice.call(document.querySelectorAll('[data-t]')),klein=matchMedia('(max-width:900px)');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function sage(t,f){meld.textContent=t;meld.className=f?'fehler':''}
 function zeige(id,rollen){
  wahl=id;var name='',ziel=null;
- knoten.forEach(function(n){var an=n.dataset.t===id;n.classList.toggle('an',an);n.setAttribute('aria-pressed',an);if(an){name=n.dataset.n;if(n.closest('.fischklein'))ziel=n}});
+ knoten.forEach(function(n){var w=n.dataset.t===id;n.classList.toggle('an',w);n.setAttribute('aria-pressed',w);if(w){name=n.dataset.n;if(n.closest('.fischklein'))ziel=n}});
  if(klein.matches&&ziel)ziel.parentNode.appendChild(feld);else platz.appendChild(feld);
  feld.hidden=false;feld.textContent='';feld.appendChild(el('h2','',name));
- if(!key)feld.appendChild(el('p','','Melde dich mit dem Kurscode an, um die Unterlagen zu diesem Thema zu sehen.'));
+ if(!an)feld.appendChild(el('p','','Melde dich mit dem Kurscode an, um die Unterlagen zu diesem Thema zu sehen.'));
  else{var d=liste.filter(function(e){return e.thema===id});
   if(!d.length)feld.appendChild(el('p','','Zu diesem Thema gibt es noch keine Unterlagen.'));
-  else{var u=el('ul','dateien');d.forEach(function(e){var l=el('li'),t=el('div');t.appendChild(el('strong','',e.titel));t.appendChild(el('span','',e.name.split('.').pop().toUpperCase()+', '+K.groesse(e.groesse)));
-   var b=el('button','knopf','Herunterladen');b.type='button';b.setAttribute('aria-label',e.titel+' herunterladen');b.onclick=function(){lade(e,b)};l.appendChild(t);l.appendChild(b);u.appendChild(l)});feld.appendChild(u)}}
+  else{var u=el('ul','dateien');d.forEach(function(e){var l=el('li'),t=el('div');t.appendChild(el('strong','',e.titel));if(e.info)t.appendChild(el('span','',e.info));
+   var b=el('a','knopf','In Google Drive öffnen');b.href=e.url;b.target='_blank';b.rel='noopener noreferrer';b.setAttribute('aria-label',e.titel+' in Google Drive öffnen (neuer Tab)');l.appendChild(t);l.appendChild(b);u.appendChild(l)});feld.appendChild(u)}}
  if(rollen)feld.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 async function hole(p){var r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(r.status===404?'fehlt':'netz');return r}
-async function lade(e,b){var alt=b.textContent,k=key;b.disabled=true;b.textContent='Wird geladen';
- try{var d=await K.auf(k,await(await hole('dateien/'+e.datei)).arrayBuffer()),u=URL.createObjectURL(new Blob([d],{type:e.typ||'application/octet-stream'})),a=el('a');a.href=u;a.download=e.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);b.textContent=alt}
- catch(x){b.textContent='Erneut versuchen'}b.disabled=false}
-function zahlen(){knoten.forEach(function(n){var z=liste.filter(function(e){return e.thema===n.dataset.t}).length;n.classList.toggle('voll',z>0);var c=n.querySelector('.zahl');if(c)c.textContent=z||'';n.setAttribute('aria-label',n.dataset.n+(key?', '+z+(z===1?' Datei':' Dateien'):''))})}
+function zahlen(){knoten.forEach(function(n){var z=liste.filter(function(e){return e.thema===n.dataset.t}).length;n.classList.toggle('voll',z>0);var c=n.querySelector('.zahl');if(c)c.textContent=z||'';n.setAttribute('aria-label',n.dataset.n+(an?', '+z+(z===1?' Eintrag':' Einträge'):''))})}
 form.addEventListener('submit',async function(ev){ev.preventDefault();var b=form.querySelector('button'),c=$('code').value;if(!c.trim())return sage('Bitte gib den Kurscode ein.',1);
- if(!window.crypto||!crypto.subtle)return sage('Dein Browser kann die Unterlagen hier nicht entschlüsseln. Öffne die Seite über https in einem aktuellen Browser.',1);
+ if(!window.crypto||!crypto.subtle)return sage('Dein Browser kann den Kurscode hier nicht prüfen. Öffne die Seite über https in einem aktuellen Browser.',1);
  b.disabled=true;sage('Code wird geprüft');
- try{var m;try{m=await(await hole('dateien/index.json')).json()}catch(x){throw new Error(x.message==='fehlt'?'Es sind noch keine Unterlagen hinterlegt.':location.protocol==='file:'?'Die Anmeldung funktioniert erst, wenn die Website online ist.':'Die Unterlagen sind gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.')}
-  var k=await K.schluessel(c,K.u8(m.salz),m.runden),l;try{l=JSON.parse(new TextDecoder().decode(await K.auf(k,K.u8(m.liste))))}catch(x){throw new Error('Der Code stimmt nicht. Achte auf Groß- und Kleinschreibung.')}
-  key=k;liste=l;$('code').value='';form.hidden=true;$('drin').hidden=false;$('stand').textContent=l.length+(l.length===1?' Datei verfügbar':' Dateien verfügbar');sage('');zahlen();if(wahl)zeige(wahl)}
+ try{var m;try{m=await(await hole('kurse.json')).json()}catch(x){throw new Error(x.message==='fehlt'?'Es sind noch keine Unterlagen hinterlegt.':location.protocol==='file:'?'Die Anmeldung funktioniert erst, wenn die Website online ist.':'Die Unterlagen sind gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.')}
+  var k=await K.schluessel(c,K.u8(m.salz),m.runden),l=null,i;
+  for(i=0;i<m.kurse.length&&!l;i++){try{l=JSON.parse(new TextDecoder().decode(await K.auf(k,K.u8(m.kurse[i]))))}catch(x){}}
+  if(!l)throw new Error('Der Code stimmt nicht. Achte auf Groß- und Kleinschreibung.');
+  liste=l.eintraege.filter(function(e){return /^https:\/\/(drive|docs)\.google\.com\//.test(e.url)});an=true;
+  $('code').value='';form.hidden=true;$('drin').hidden=false;$('stand').textContent=l.kurs+': '+liste.length+(liste.length===1?' Eintrag':' Einträge');sage('');zahlen();if(wahl)zeige(wahl)}
  catch(x){sage(x.message,1)}b.disabled=false});
-$('raus').addEventListener('click',function(){key=null;liste=[];form.hidden=false;$('drin').hidden=true;zahlen();if(wahl)zeige(wahl)});
+$('raus').addEventListener('click',function(){an=false;liste=[];form.hidden=false;$('drin').hidden=true;zahlen();if(wahl)zeige(wahl)});
 knoten.forEach(function(n){n.addEventListener('click',function(){zeige(n.dataset.t,1)});if(n.tagName!=='BUTTON')n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zeige(n.dataset.t,1)}})});
 klein.addEventListener('change',function(){if(wahl)zeige(wahl)});
 })();
